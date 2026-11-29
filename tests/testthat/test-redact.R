@@ -88,3 +88,26 @@ test_that("standard redactors, empty df", {
     empty_df
   )
 })
+
+test_that("redact_columns preserves POSIXct timezone and column vector on tibbles", {
+  tbl <- nycflights13::flights[1:2, ]
+  expected_tbl <- tbl
+  expected_tbl$year <- 9L
+  expected_tbl$origin <- "[redacted]"
+  expected_tbl$distance <- 9
+  expected_tbl$time_hour <- as.POSIXct(
+    "1988-10-11T17:00:00",
+    tz = "America/New_York"
+  )
+
+  expect_identical(
+    redact_columns(tbl, c("year", "origin", "distance", "time_hour")),
+    expected_tbl
+  )
+
+  empty_tbl <- tbl[0, ]
+  expect_identical(
+    redact_columns(empty_tbl, c("year", "origin", "distance", "time_hour")),
+    empty_tbl
+  )
+})

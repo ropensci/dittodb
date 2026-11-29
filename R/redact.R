@@ -64,7 +64,7 @@ redact_columns <- function(data, columns, ignore.case = TRUE, ...) { # nolint
 
 redact <- function(data, redactors) {
   columns <- names(redactors)
-  data[, columns] <- lapply(columns, function(x) redactors[[x]](data[, x]))
+  data[, columns] <- lapply(columns, function(x) redactors[[x]](data[[x]]))
   return(data)
 }
 
